@@ -1,0 +1,198 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+:root {
+  color-scheme: light;
+  --bg: #f6f3ea;
+  --surface: #fffefa;
+  --sunken: #ece9dc;
+  --line: #dfdccd;
+  --ink: #1b2a21;
+  --muted: #5b685f;
+  --primary: #2c5a43;
+  --on-primary: #ffffff;
+  --sage: #8fae96;
+  --sage-soft: #e0eadf;
+  --gold: #80590f;
+  --gold-soft: #f6ebce;
+  --danger: #a63a28;
+  --danger-soft: #f9e2db;
+  --hero-from: #2f6249;
+  --hero-to: #1d4231;
+  --chart-in: #2f8f63;
+  --chart-out: #c98a1b;
+}
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #101511;
+  --surface: #1a211c;
+  --sunken: #273029;
+  --line: #303a32;
+  --ink: #eef2ea;
+  --muted: #a3b0a6;
+  --primary: #93c9a7;
+  --on-primary: #0e2116;
+  --sage: #6d9478;
+  --sage-soft: #243a2c;
+  --gold: #e6bd68;
+  --gold-soft: #3a301a;
+  --danger: #f2937f;
+  --danger-soft: #44241d;
+  --hero-from: #2a5740;
+  --hero-to: #183526;
+  --chart-in: #3fa777;
+  --chart-out: #c78a22;
+}
+/* Before the app has started there is no data-theme, so follow the phone. This stops a
+   light flash on launch. Keep in step with the dark theme above. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --bg: #101511;
+    --surface: #1a211c;
+    --sunken: #273029;
+    --line: #303a32;
+    --ink: #eef2ea;
+    --muted: #a3b0a6;
+    --primary: #93c9a7;
+    --on-primary: #0e2116;
+    --sage: #6d9478;
+    --sage-soft: #243a2c;
+    --gold: #e6bd68;
+    --gold-soft: #3a301a;
+    --danger: #f2937f;
+    --danger-soft: #44241d;
+    --hero-from: #2a5740;
+    --hero-to: #183526;
+    --chart-in: #3fa777;
+    --chart-out: #c78a22;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-sage: var(--sage);
+  --color-sage-soft: var(--sage-soft);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-chart-in: var(--chart-in);
+  --color-chart-out: var(--chart-out);
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', system-ui, sans-serif;
+  --font-round: ui-rounded, 'SF Pro Rounded', -apple-system, 'Segoe UI', system-ui, sans-serif;
+  --radius-card: 1.5rem;
+  --shadow-card: 0 1px 2px rgb(27 42 33 / 0.04), 0 8px 24px -12px rgb(27 42 33 / 0.12);
+}
+
+@layer base {
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    background: var(--bg);
+  }
+  body {
+    @apply bg-bg text-ink font-sans antialiased;
+    overscroll-behavior-y: none;
+  }
+  button,
+  a,
+  summary,
+  label {
+    touch-action: manipulation;
+  }
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+  /* 16px or larger stops iOS Safari zooming in when a field is focused. */
+  input,
+  select,
+  textarea {
+    font-size: 1rem;
+  }
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+}
+
+@utility hero {
+  background: linear-gradient(150deg, var(--hero-from), var(--hero-to));
+  color: #fff;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+dialog.sheet {
+  margin: auto auto 0;
+  width: 100%;
+  max-width: 34rem;
+  max-height: calc(100dvh - env(safe-area-inset-top) - 0.75rem);
+  animation: sheet-in 0.32s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+dialog.sheet::backdrop,
+dialog.alert::backdrop {
+  background: rgb(10 20 14 / 0.45);
+  animation: fade-in 0.2s ease-out;
+}
+dialog.alert {
+  margin: auto;
+  animation: pop-in 0.18s ease-out;
+}
+@media (min-width: 768px) {
+  dialog.sheet {
+    margin: auto;
+    border-radius: var(--radius-card);
+  }
+}
+
+.page {
+  animation: page-in 0.24s ease-out;
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@keyframes sheet-in {
+  from {
+    transform: translateY(100%);
+  }
+}
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after,
+  *::backdrop {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
